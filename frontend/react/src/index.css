@@ -1,0 +1,159 @@
+
+/* ==========================
+   GOOGLE FONT
+========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================
+   GLOBAL RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ==========================
+   BODY
+========================== */
+
+body{
+    background:#f4f7fc;
+    color:#1e293b;
+    overflow-x:hidden;
+    line-height:1.6;
+}
+
+/* ==========================
+   ROOT
+========================== */
+
+#root{
+    width:100%;
+    min-height:100vh;
+}
+
+/* ==========================
+   LINKS
+========================== */
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* ==========================
+   LIST
+========================== */
+
+ul{
+    list-style:none;
+}
+
+/* ==========================
+   IMAGES
+========================== */
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+button{
+    cursor:pointer;
+    border:none;
+    outline:none;
+    transition:0.3s ease;
+}
+
+/* ==========================
+   INPUTS
+========================== */
+
+input,
+select,
+textarea{
+    outline:none;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    font-size:16px;
+}
+
+/* ==========================
+   HEADINGS
+========================== */
+
+h1,h2,h3,h4,h5,h6{
+    color:#0f172a;
+}
+
+/* ==========================
+   PARAGRAPH
+========================== */
+
+p{
+    color:#475569;
+}
+
+/* ==========================
+   CONTAINER
+========================== */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#e2e8f0;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#2563eb;
+    border-radius:10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#1d4ed8;
+}
+
+/* ==========================
+   SELECTION
+========================== */
+
+::selection{
+    background:#2563eb;
+    color:white;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+body{
+    font-size:15px;
+}
+
+.container{
+    width:95%;
+}
+
+}
