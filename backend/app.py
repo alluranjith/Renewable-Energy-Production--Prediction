@@ -5,7 +5,7 @@ import joblib
 import numpy as np
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins=["https://renewable-energy-production-predict-delta.vercel.app/"])
 
 model = joblib.load("model.pkl")
 features = joblib.load("features.pkl")
