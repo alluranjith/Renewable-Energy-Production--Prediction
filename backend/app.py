@@ -7,8 +7,7 @@ import numpy as np
 app = Flask(__name__)
 CORS(app)
 
-# Use mmap_mode='r' so joblib reads the model from disk without duplicating it in RAM
-model = joblib.load("model.pkl", mmap_mode="r")
+model = joblib.load("model.pkl")
 features = joblib.load("features.pkl")
 
 @app.route("/")
@@ -20,7 +19,6 @@ def predict():
     data = request.get_json()
     date = datetime.strptime(data["Date"], "%Y-%m-%d")
 
-    # Build the 1-row feature vector directly with NumPy instead of pandas
     row_dict = {
         "Year": date.year,
         "Month": date.month,
@@ -37,3 +35,6 @@ def predict():
     prediction = model.predict(input_array)
 
     return jsonify({"predicted_energy": float(prediction[0])})
+
+if __name__ == "__main__":
+    app.run(debug=True)
