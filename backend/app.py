@@ -5,7 +5,16 @@ import joblib
 import numpy as np
 
 app = Flask(__name__)
-CORS(app, origins=["https://renewable-energy-production-predict-delta.vercel.app/"])
+
+CORS(
+    app,
+    resources={r"/*": {"origins": [
+        "https://vercel.app",
+        "http://localhost:5173"
+    ]}},
+    methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"]
+)
 
 model = joblib.load("model.pkl")
 features = joblib.load("features.pkl")
@@ -23,8 +32,9 @@ def predict():
         "Year": date.year,
         "Month": date.month,
         "Day": date.day,
-        "Start_Hour": data["Start_Hour"],
-        "End_Hour": data["End_Hour"],
+        "Start_Hour": int(data["Start_Hour"]),
+        "End_Hour": int(data["End_Hour"]),
+        "Day_of_Year": int(data.get("Day_of_Year", date.timetuple().tm_yday)),
         f"Source_{data['Source']}": 1,
         f"Day_Name_{data['Day_Name']}": 1,
         f"Month_Name_{data['Month_Name']}": 1,
