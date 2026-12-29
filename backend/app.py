@@ -6,15 +6,23 @@ import numpy as np
 
 app = Flask(__name__)
 
+ALLOWED_ORIGIN = "https://renewable-energy-production-predict-delta.vercel.app"
+
 CORS(
     app,
-    resources={r"/*": {"origins": [
-        "https://vercel.app",
-        "http://localhost:5173"
-    ]}},
+    resources={r"/*": {"origins": [ALLOWED_ORIGIN, "http://localhost:5173"]}},
     methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["Content-Type", "Authorization"]
+    allow_headers=["Content-Type", "Authorization"],
 )
+
+@app.after_request
+def add_cors_headers(response):
+    origin = request.headers.get("Origin")
+    if origin in [ALLOWED_ORIGIN, "http://localhost:5173"]:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    return response
 
 model = joblib.load("model.pkl")
 features = joblib.load("features.pkl")
@@ -23,8 +31,11 @@ features = joblib.load("features.pkl")
 def home():
     return jsonify({"message": "Renewable Energy Forecasting API is Running"})
 
-@app.route("/predict", methods=["POST"])
+@app.route("/predict", methods=["POST", "OPTIONS"])
 def predict():
+    if request.method == "OPTIONS":
+        return jsonify({"status": "ok"}), 200
+
     data = request.get_json()
     date = datetime.strptime(data["Date"], "%Y-%m-%d")
 
