@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import API_URL from "../Services/Api";
 import "../App.css";
 
 function Prediction() {
@@ -34,18 +35,19 @@ function Prediction() {
     try {
 
       const response = await axios.post(
-        "http://127.0.0.1:5000/predict",
-        {
-          Date: formData.Date,
-          Start_Hour: Number(formData.Start_Hour),
-          End_Hour: Number(formData.End_Hour),
-          Source: formData.Source,
-          Day_of_Year: Number(formData.Day_of_Year),
-          Day_Name: formData.Day_Name,
-          Month_Name: formData.Month_Name,
-          Season: formData.Season
-        }
-      );
+  `${API_URL}/predict`,
+  {
+    Date: formData.Date,
+    Start_Hour: Number(formData.Start_Hour),
+    End_Hour: Number(formData.End_Hour),
+    Source: formData.Source,
+    Day_of_Year: Number(formData.Day_of_Year),
+    Day_Name: formData.Day_Name,
+    Month_Name: formData.Month_Name,
+    Season: formData.Season
+  }
+);
+
 
       setPrediction(response.data.predicted_energy);
 
